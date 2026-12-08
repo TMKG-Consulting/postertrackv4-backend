@@ -194,6 +194,8 @@ The company logo is served at `/assets/mediatrak-logo.jpeg`. The frontend should
 
 For Excel exports, compliance report responses include flat `latitude`, `longitude`, `dateCaptured`, `imageUrls`, `closeShotUrl`, and `longShotUrl` fields. Competitive report responses include the same fields, with its stored `images` exposed as `imageUrls`. `dateCaptured` comes from the image's EXIF capture timestamp, never `uploadedAt`, and is `null` if no capture time is present. Shot URLs are identified from uploaded filenames containing `close` or `long`; for older two-image uploads without those labels, the first image is treated as close shot and the second as long shot. The backend returns these values; the frontend's workbook export should map each value to its matching column.
 
+Compliance report uploads may include a `traffic` field with one of `Very High`, `High`, or `Low`. If omitted, it defaults to `Low`. The value is included in compliance report API responses, so frontend report and workbook generation can map it to a Traffic column.
+
 ## Backend behavior and mobile implementation notes
 
 - `auth-token` is a custom header. A generic Bearer token interceptor will not authenticate unless it also sets this header.

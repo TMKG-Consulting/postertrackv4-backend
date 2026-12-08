@@ -142,6 +142,7 @@ model ComplianceReport {
   clutterFormat       Int     @default(0)
   proximityCompetition  Int     @default(0)
   pedestrianTraffic   Int     @default(0)
+  traffic             String  @default("Low")
 
 
   @@unique([siteCode, campaignId])

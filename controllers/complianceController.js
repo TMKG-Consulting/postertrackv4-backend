@@ -56,6 +56,7 @@ exports.complianceUpload = async (req, res) => {
     message,
     comment,
     bsv,
+    traffic,
     structureId,
     posterId,
     illuminationId,
@@ -69,6 +70,13 @@ exports.complianceUpload = async (req, res) => {
   }
 
   try {
+    const allowedTrafficLevels = ["Very High", "High", "Low"];
+    if (traffic !== undefined && !allowedTrafficLevels.includes(traffic)) {
+      return res.status(400).json({
+        error: `traffic must be one of: ${allowedTrafficLevels.join(", ")}.`,
+      });
+    }
+
     const requiredFields = {
       siteCode,
       campaignId,
@@ -186,6 +194,7 @@ exports.complianceUpload = async (req, res) => {
       status: "pending",
       disapprovalReason: null,
       bsv: bsv || "0%",
+      traffic: traffic || "Low",
       imageUrls,
       geolocations: JSON.stringify(geolocations),
       capturedTimestamps: JSON.stringify(capturedTimestamps),
@@ -1002,7 +1011,8 @@ exports.updateComplianceReport = async (req, res) => {
     clutterBillboard,
     clutterFormat,
     proximityCompetition,
-    pedestrianTraffic
+    pedestrianTraffic,
+    traffic,
   } = req.body;
 
   if (
@@ -1011,7 +1021,8 @@ exports.updateComplianceReport = async (req, res) => {
     !structureId &&
     !posterId &&
     !illuminationId &&
-    !sideId
+    !sideId &&
+    traffic === undefined
   ) {
     return res
       .status(400)
@@ -1060,6 +1071,15 @@ exports.updateComplianceReport = async (req, res) => {
     if (clutterFormat) updateData.clutterFormat = clutterFormat;
     if (proximityCompetition) updateData.proximityCompetition = proximityCompetition;
     if (pedestrianTraffic) updateData.pedestrianTraffic = pedestrianTraffic;
+    if (traffic !== undefined) {
+      const allowedTrafficLevels = ["Very High", "High", "Low"];
+      if (!allowedTrafficLevels.includes(traffic)) {
+        return res.status(400).json({
+          error: `traffic must be one of: ${allowedTrafficLevels.join(", ")}.`,
+        });
+      }
+      updateData.traffic = traffic;
+    }
 
     const updatedCompliance = await prisma.complianceReport.update({
       where: { id: parseInt(id) },
