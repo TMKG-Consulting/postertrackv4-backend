@@ -196,6 +196,8 @@ For Excel exports, compliance report responses include flat `latitude`, `longitu
 
 Compliance report uploads may include a `traffic` field with one of `Very High`, `High`, or `Low`. If omitted, it defaults to `Low`. The value is included in compliance report API responses, so frontend report and workbook generation can map it to a Traffic column.
 
+Traffic levels are stored as records in the `Traffic` table and linked to compliance reports by `trafficId`. Authenticated clients can fetch the predefined levels from `GET /traffic` (or from the `traffic` array in `GET /entities`) and send the selected level's `name` as the upload or edit `traffic` value.
+
 ## Backend behavior and mobile implementation notes
 
 - `auth-token` is a custom header. A generic Bearer token interceptor will not authenticate unless it also sets this header.

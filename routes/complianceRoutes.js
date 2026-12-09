@@ -6,7 +6,7 @@ const { authToken, authRole } = require("../middleware/auth");
 
 const router = express.Router();
 
-const models = ["Structure", "Poster", "Illumination", "Route", "Side"];
+const models = ["Structure", "Poster", "Illumination", "Route", "Side", "Traffic"];
 
 models.forEach((model) => {
   router.post(

@@ -142,7 +142,8 @@ model ComplianceReport {
   clutterFormat       Int     @default(0)
   proximityCompetition  Int     @default(0)
   pedestrianTraffic   Int     @default(0)
-  traffic             String  @default("Low")
+  trafficId           Int
+  Traffic             Traffic @relation(fields: [trafficId], references: [id])
 
 
   @@unique([siteCode, campaignId])
@@ -291,6 +292,12 @@ model ProximityCompetition{
 model PedestrianTraffic{
   id               Int                @id @default(autoincrement())
   number           Int
+}
+
+model Traffic {
+  id               Int                @id @default(autoincrement())
+  name             String             @unique
+  ComplianceReport ComplianceReport[]
 }
 
 enum Role {

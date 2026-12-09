@@ -45,6 +45,7 @@ const addReportExportFields = (report, imageField) => {
 
   return {
     ...report,
+    traffic: report.Traffic?.name ?? report.traffic,
     latitude: geolocations[0]?.latitude ?? 0,
     longitude: geolocations[0]?.longitude ?? 0,
     dateCaptured,

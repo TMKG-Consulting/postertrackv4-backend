@@ -6,6 +6,11 @@ const { getImageMetadata } = require("../Helpers/imageMetadata");
 const { addReportExportFields } = require("../Helpers/reportExportFields");
 const { PAGE_SIZE } = require("../Helpers/paginate");
 
+const addTrafficValue = (report) => ({
+  ...report,
+  traffic: report.Traffic?.name ?? report.traffic,
+});
+
 const eitherStatusIsNotOk = (posterStatus, structureStatus) => {
   const isExplicitlyNotOk = (value) =>
     typeof value === "string" && value.trim().toLowerCase() !== "ok";
@@ -101,6 +106,13 @@ exports.complianceUpload = async (req, res) => {
       }
     }
 
+    const trafficEntity = await prisma.traffic.findUnique({
+      where: { name: traffic || "Low" },
+    });
+    if (!trafficEntity) {
+      return res.status(400).json({ error: "The selected traffic level is invalid." });
+    }
+
     const siteAssignment = await prisma.siteAssignment.findFirst({
       where: { id: parseInt(siteAssignmentId), fieldAuditorId },
     });
@@ -194,7 +206,7 @@ exports.complianceUpload = async (req, res) => {
       status: "pending",
       disapprovalReason: null,
       bsv: bsv || "0%",
-      traffic: traffic || "Low",
+      Traffic: { connect: { id: trafficEntity.id } },
       imageUrls,
       geolocations: JSON.stringify(geolocations),
       capturedTimestamps: JSON.stringify(capturedTimestamps),
@@ -226,6 +238,7 @@ exports.complianceUpload = async (req, res) => {
     const complianceReport = await prisma.complianceReport.findUnique({
       where: { id: newComplianceReport.id },
       include: {
+        Traffic: true,
         campaign: {
           include: {
             client: {
@@ -318,7 +331,7 @@ exports.complianceUpload = async (req, res) => {
             ? "Disapproved compliance report successfully reuploaded."
             : "Compliance report successfully created.",
           reuploaded: isReupload,
-          complianceReport,
+          complianceReport: addTrafficValue(complianceReport),
         });
       } catch (emailError) {
         console.error("Error sending aberration email:", emailError);
@@ -330,7 +343,10 @@ exports.complianceUpload = async (req, res) => {
         ? "Disapproved compliance report successfully reuploaded."
         : "Compliance report successfully created.",
       reuploaded: isReupload,
-      newComplianceReport,
+      newComplianceReport: addTrafficValue({
+        ...newComplianceReport,
+        Traffic: complianceReport.Traffic,
+      }),
     });
   } catch (error) {
     console.error("Error creating compliance report:", error);
@@ -372,6 +388,7 @@ exports.getAllComplianceUploads = async (req, res) => {
       prisma.complianceReport.findMany({
         where: whereClause,
         include: {
+          Traffic: true,
           Illumination: true,
           Poster: true,
           Side: true,
@@ -428,6 +445,7 @@ exports.viewComplianceUpload = async (req, res) => {
     const complianceReport = await prisma.complianceReport.findUnique({
       where: { id: parseInt(id) },
       include: {
+        Traffic: true,
         Illumination: true,
         Poster: true,
         Side: true,
@@ -495,13 +513,14 @@ exports.getAllEntities = (model) => async (req, res) => {
 
 exports.getAllComplianceEntities = async (req, res) => {
   try {
-    const [structures, posters, illuminations, routes, sides] =
+    const [structures, posters, illuminations, routes, sides, traffic] =
       await Promise.all([
         prisma.structure.findMany(),
         prisma.poster.findMany(),
         prisma.illumination.findMany(),
         prisma.route.findMany(),
         prisma.side.findMany(),
+        prisma.traffic.findMany(),
       ]);
 
     res.status(200).json({
@@ -512,6 +531,7 @@ exports.getAllComplianceEntities = async (req, res) => {
         illuminations,
         routes,
         sides,
+        traffic,
       },
     });
   } catch (error) {
@@ -800,10 +820,18 @@ exports.checkComplianceUpload = async (req, res) => {
     const complianceReport = await prisma.complianceReport.findFirst({
       where: { siteAssignmentId: parseInt(siteAssignmentId) },
       include: {
+        Traffic: true,
         Structure: true,
         Poster: true,
         Illumination: true,
         Side: true,
+        FieldAuditor: {
+          select: {
+            id: true,
+            firstname: true,
+            lastname: true,
+          },
+        },
       },
     });
 
@@ -813,7 +841,18 @@ exports.checkComplianceUpload = async (req, res) => {
       });
     }
 
-    res.status(200).json(complianceReport);
+    const auditor = complianceReport.FieldAuditor;
+    res.status(200).json({
+      ...addTrafficValue(complianceReport),
+      FieldAuditor: auditor
+        ? {
+            ...auditor,
+            name: [auditor.firstname, auditor.lastname]
+              .filter(Boolean)
+              .join(" "),
+          }
+        : null,
+    });
   } catch (error) {
     console.error("Error fetching compliance report:", error);
     res.status(500).json({
@@ -962,6 +1001,7 @@ exports.getComplianceReportsForCampaign = async (req, res) => {
         Structure: true,
         Side: true,
         Illumination: true,
+        Traffic: true,
         FieldAuditor: {
           select: {
             id: true,
@@ -999,6 +1039,7 @@ exports.updateComplianceReport = async (req, res) => {
   const { id } = req.params;
   const {
     bsv,
+    message,
     comment,
     structureId,
     posterId,
@@ -1017,6 +1058,7 @@ exports.updateComplianceReport = async (req, res) => {
 
   if (
     !bsv &&
+    message === undefined &&
     !comment &&
     !structureId &&
     !posterId &&
@@ -1056,6 +1098,7 @@ exports.updateComplianceReport = async (req, res) => {
 
     const updateData = {};
     if (bsv) updateData.bsv = bsv;
+    if (message !== undefined) updateData.message = message;
     if (comment) updateData.comment = comment;
     if (structureId)
       updateData.Structure = { connect: { id: parseInt(structureId) } };
@@ -1078,17 +1121,31 @@ exports.updateComplianceReport = async (req, res) => {
           error: `traffic must be one of: ${allowedTrafficLevels.join(", ")}.`,
         });
       }
-      updateData.traffic = traffic;
+      const trafficEntity = await prisma.traffic.findUnique({
+        where: { name: traffic },
+      });
+      if (!trafficEntity) {
+        return res.status(400).json({ error: "The selected traffic level is invalid." });
+      }
+      updateData.Traffic = { connect: { id: trafficEntity.id } };
     }
 
     const updatedCompliance = await prisma.complianceReport.update({
       where: { id: parseInt(id) },
       data: updateData,
       include: {
+        Traffic: true,
         Structure: true,
         Poster: true,
         Illumination: true,
         Side: true,
+        FieldAuditor: {
+          select: {
+            id: true,
+            firstname: true,
+            lastname: true,
+          },
+        },
       },
     });
 
@@ -1189,7 +1246,7 @@ exports.updateComplianceReport = async (req, res) => {
 
     res.status(200).json({
       message: "Compliance report updated successfully.",
-      updatedCompliance,
+      updatedCompliance: addTrafficValue(updatedCompliance),
     });
   } catch (error) {
     console.error("Error updating compliance report:", error);
