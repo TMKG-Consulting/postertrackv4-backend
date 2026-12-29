@@ -1,0 +1,26 @@
+{
+  "mode": "applied",
+  "target": {
+    "host": "postgresql-215875-0.cloudclusters.net",
+    "database": "oohtrack_db"
+  },
+  "sourceMappingRows": 2015,
+  "sourceDistinctBrands": 1631,
+  "sourceBrandsWithMultipleMappings": 254,
+  "eligibleSourceBrands": 1377,
+  "newBrands": 1356,
+  "existingBrandsAlreadyMatching": 13,
+  "existingBrandsSkipped": 8,
+  "newAdvertisers": 1208,
+  "newCategories": 166,
+  "newAdvertiserCategoryLinks": 1269,
+  "totals": {
+    "brands": 1406,
+    "advertisers": 1230,
+    "categories": 197,
+    "advertiserCategoryLinks": 1319
+  },
+  "verifiedBrandMappings": 1369,
+  "existingRecordsPreserved": true,
+  "completedAt": "2026-12-29T19:07:53.701Z"
+}

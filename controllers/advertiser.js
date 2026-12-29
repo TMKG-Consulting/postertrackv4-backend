@@ -59,7 +59,7 @@ exports.getAdvertisers = async (req, res) => {
   const limit = PAGE_SIZE;
 
   try {
-    const where = search
+    let where = search
       ? {
           name: {
             contains: search,
@@ -67,6 +67,21 @@ exports.getAdvertisers = async (req, res) => {
           },
         }
       : {}; // Ensure `where` is an empty object if no search term
+
+    // Opt-in report picker scope; other advertiser catalog consumers retain their
+    // existing behavior. Match monthly report authorization before listing cards.
+    if (req.query.scope === "competitive-report") {
+      let scope = {};
+      if (req.user.role === "ACCOUNT_MANAGER") {
+        scope = { users: { some: { role: "CLIENT_AGENCY_USER",
+          clientManagerAssignment: { is: { accountManagerId: req.user.id } } } } };
+      } else if (req.user.role === "CLIENT_AGENCY_USER") {
+        scope = { users: { some: { id: req.user.id, role: "CLIENT_AGENCY_USER", status: true } } };
+      } else if (!["SUPER_ADMIN", "CHIEF_ACCOUNT_MANAGER"].includes(req.user.role)) {
+        return res.status(403).json({ error: "You are not authorized to view competitive reports." });
+      }
+      where = { AND: [where, scope] };
+    }
 
     const include = {
       advertiserCategories: {

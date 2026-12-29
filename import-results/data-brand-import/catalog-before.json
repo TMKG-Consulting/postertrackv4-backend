@@ -1,0 +1,772 @@
+{
+  "brands": [
+    {
+      "id": 4,
+      "name": "NBBB",
+      "advertiserId": 8,
+      "categoryId": 25,
+      "logo": null
+    },
+    {
+      "id": 5,
+      "name": "iphone Air",
+      "advertiserId": 8,
+      "categoryId": 1,
+      "logo": null
+    },
+    {
+      "id": 6,
+      "name": "iPhone 17",
+      "advertiserId": 8,
+      "categoryId": 1,
+      "logo": null
+    },
+    {
+      "id": 7,
+      "name": "iPhone 16",
+      "advertiserId": 8,
+      "categoryId": 1,
+      "logo": null
+    },
+    {
+      "id": 8,
+      "name": "Budweiser",
+      "advertiserId": 7,
+      "categoryId": 2,
+      "logo": null
+    },
+    {
+      "id": 9,
+      "name": "Trophy Lager",
+      "advertiserId": 7,
+      "categoryId": 2,
+      "logo": null
+    },
+    {
+      "id": 10,
+      "name": "Trophy Stout",
+      "advertiserId": 7,
+      "categoryId": 2,
+      "logo": null
+    },
+    {
+      "id": 11,
+      "name": "Hero Beer",
+      "advertiserId": 7,
+      "categoryId": 2,
+      "logo": null
+    },
+    {
+      "id": 12,
+      "name": "Castle Lite",
+      "advertiserId": 7,
+      "categoryId": 2,
+      "logo": null
+    },
+    {
+      "id": 13,
+      "name": "Flying Fish",
+      "advertiserId": 7,
+      "categoryId": 2,
+      "logo": null
+    },
+    {
+      "id": 14,
+      "name": "Bet9ja",
+      "advertiserId": 9,
+      "categoryId": 16,
+      "logo": null
+    },
+    {
+      "id": 15,
+      "name": "Johnvents Chocolate",
+      "advertiserId": 10,
+      "categoryId": 8,
+      "logo": null
+    },
+    {
+      "id": 16,
+      "name": "Hollandia Evap",
+      "advertiserId": 11,
+      "categoryId": 13,
+      "logo": null
+    },
+    {
+      "id": 17,
+      "name": "Capri sun",
+      "advertiserId": 11,
+      "categoryId": 6,
+      "logo": null
+    },
+    {
+      "id": 18,
+      "name": "Hollandia Yoghurt",
+      "advertiserId": 11,
+      "categoryId": 11,
+      "logo": null
+    },
+    {
+      "id": 19,
+      "name": "Chivita",
+      "advertiserId": 11,
+      "categoryId": 6,
+      "logo": null
+    },
+    {
+      "id": 20,
+      "name": "Amaizing Day Cereal",
+      "advertiserId": 12,
+      "categoryId": 9,
+      "logo": null
+    },
+    {
+      "id": 21,
+      "name": "Golden Penny Semovita",
+      "advertiserId": 12,
+      "categoryId": 7,
+      "logo": null
+    },
+    {
+      "id": 22,
+      "name": "Golden Penny Pasta",
+      "advertiserId": 12,
+      "categoryId": 23,
+      "logo": null
+    },
+    {
+      "id": 23,
+      "name": "Golden Penny Soya Oil",
+      "advertiserId": 12,
+      "categoryId": 32,
+      "logo": null
+    },
+    {
+      "id": 24,
+      "name": "Hennessy",
+      "advertiserId": 17,
+      "categoryId": 3,
+      "logo": null
+    },
+    {
+      "id": 25,
+      "name": "BetKing",
+      "advertiserId": 18,
+      "categoryId": 16,
+      "logo": null
+    },
+    {
+      "id": 26,
+      "name": "Imperial Blue",
+      "advertiserId": 22,
+      "categoryId": 3,
+      "logo": null
+    },
+    {
+      "id": 27,
+      "name": "Absolut Vodka",
+      "advertiserId": 22,
+      "categoryId": 3,
+      "logo": null
+    },
+    {
+      "id": 28,
+      "name": "Jameson Irish Whiskey",
+      "advertiserId": 22,
+      "categoryId": 3,
+      "logo": null
+    },
+    {
+      "id": 29,
+      "name": "Imperial Black",
+      "advertiserId": 22,
+      "categoryId": 3,
+      "logo": null
+    },
+    {
+      "id": 30,
+      "name": "Jameson Black Barrel",
+      "advertiserId": 22,
+      "categoryId": 3,
+      "logo": null
+    },
+    {
+      "id": 31,
+      "name": "Ballantine",
+      "advertiserId": 22,
+      "categoryId": 3,
+      "logo": null
+    },
+    {
+      "id": 32,
+      "name": "Olmeca Tequila",
+      "advertiserId": 22,
+      "categoryId": 3,
+      "logo": null
+    },
+    {
+      "id": 33,
+      "name": "Martell",
+      "advertiserId": 22,
+      "categoryId": 3,
+      "logo": null
+    },
+    {
+      "id": 34,
+      "name": "Chivas Regal",
+      "advertiserId": 22,
+      "categoryId": 3,
+      "logo": null
+    },
+    {
+      "id": 35,
+      "name": "Twisco",
+      "advertiserId": 23,
+      "categoryId": 8,
+      "logo": null
+    },
+    {
+      "id": 36,
+      "name": "Top Tea",
+      "advertiserId": 23,
+      "categoryId": 30,
+      "logo": null
+    },
+    {
+      "id": 37,
+      "name": "Onga",
+      "advertiserId": 23,
+      "categoryId": 15,
+      "logo": null
+    },
+    {
+      "id": 38,
+      "name": "Cowbell",
+      "advertiserId": 23,
+      "categoryId": 13,
+      "logo": null
+    },
+    {
+      "id": 39,
+      "name": "Cowbell Coffee",
+      "advertiserId": 23,
+      "categoryId": 14,
+      "logo": null
+    },
+    {
+      "id": 40,
+      "name": "Cowbell Choco",
+      "advertiserId": 23,
+      "categoryId": 8,
+      "logo": null
+    },
+    {
+      "id": 41,
+      "name": "Kremela",
+      "advertiserId": 23,
+      "categoryId": 13,
+      "logo": null
+    },
+    {
+      "id": 42,
+      "name": "Bigi Drinks",
+      "advertiserId": 24,
+      "categoryId": 5,
+      "logo": null
+    },
+    {
+      "id": 43,
+      "name": "Sosa Fruit Drink",
+      "advertiserId": 24,
+      "categoryId": 6,
+      "logo": null
+    },
+    {
+      "id": 44,
+      "name": "Fearless",
+      "advertiserId": 24,
+      "categoryId": 17,
+      "logo": null
+    },
+    {
+      "id": 45,
+      "name": "Golden Terra Oil",
+      "advertiserId": 26,
+      "categoryId": 20,
+      "logo": null
+    },
+    {
+      "id": 46,
+      "name": "Terra Gold",
+      "advertiserId": 26,
+      "categoryId": 15,
+      "logo": null
+    },
+    {
+      "id": 47,
+      "name": "Peppe Terra",
+      "advertiserId": 26,
+      "categoryId": 22,
+      "logo": null
+    },
+    {
+      "id": 48,
+      "name": "Supramult",
+      "advertiserId": 26,
+      "categoryId": 29,
+      "logo": null
+    },
+    {
+      "id": 49,
+      "name": "Terra Seasoning",
+      "advertiserId": 26,
+      "categoryId": 15,
+      "logo": null
+    },
+    {
+      "id": 50,
+      "name": "Big Bull Rice",
+      "advertiserId": 26,
+      "categoryId": 12,
+      "logo": null
+    },
+    {
+      "id": 51,
+      "name": "Glenfiddich",
+      "advertiserId": 28,
+      "categoryId": 3,
+      "logo": null
+    },
+    {
+      "id": 52,
+      "name": "iPhone 17 PRO",
+      "advertiserId": 8,
+      "categoryId": 1,
+      "logo": null
+    },
+    {
+      "id": 53,
+      "name": "iPhone 18 PRO",
+      "advertiserId": 8,
+      "categoryId": 1,
+      "logo": null
+    }
+  ],
+  "advertisers": [
+    {
+      "id": 7,
+      "name": "AB InBev"
+    },
+    {
+      "id": 8,
+      "name": "Apple"
+    },
+    {
+      "id": 9,
+      "name": "Bet9ja"
+    },
+    {
+      "id": 10,
+      "name": "Capital Sage"
+    },
+    {
+      "id": 11,
+      "name": "Chi Limited"
+    },
+    {
+      "id": 12,
+      "name": "Flour Mills of Nigeria"
+    },
+    {
+      "id": 13,
+      "name": "Grand Oak Limited"
+    },
+    {
+      "id": 14,
+      "name": "Coca-Cola"
+    },
+    {
+      "id": 15,
+      "name": "Fidelity Bank"
+    },
+    {
+      "id": 16,
+      "name": "Guinness Nigeria"
+    },
+    {
+      "id": 17,
+      "name": "Hennessy"
+    },
+    {
+      "id": 18,
+      "name": "KingMakers"
+    },
+    {
+      "id": 19,
+      "name": "May & Baker"
+    },
+    {
+      "id": 20,
+      "name": "Moniepoint"
+    },
+    {
+      "id": 21,
+      "name": "N1 Bet"
+    },
+    {
+      "id": 22,
+      "name": "Pernod Ricard"
+    },
+    {
+      "id": 23,
+      "name": "Promasidor"
+    },
+    {
+      "id": 24,
+      "name": "Rite Foods Limited"
+    },
+    {
+      "id": 25,
+      "name": "Sweet Nutrition"
+    },
+    {
+      "id": 26,
+      "name": "TGI Group"
+    },
+    {
+      "id": 27,
+      "name": "Unified Payments"
+    },
+    {
+      "id": 28,
+      "name": "William Grant & Sons"
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "Phone"
+    },
+    {
+      "id": 2,
+      "name": "Beer"
+    },
+    {
+      "id": 3,
+      "name": "Spirit"
+    },
+    {
+      "id": 4,
+      "name": "Malt"
+    },
+    {
+      "id": 5,
+      "name": "Carbonated Soft Drink"
+    },
+    {
+      "id": 6,
+      "name": "Juice"
+    },
+    {
+      "id": 7,
+      "name": "Ball Food"
+    },
+    {
+      "id": 8,
+      "name": "Cocoa Beverage"
+    },
+    {
+      "id": 9,
+      "name": "Instant Cereal"
+    },
+    {
+      "id": 10,
+      "name": "Banking & Finance"
+    },
+    {
+      "id": 11,
+      "name": "Yoghurt"
+    },
+    {
+      "id": 12,
+      "name": "Rice"
+    },
+    {
+      "id": 13,
+      "name": "Milk"
+    },
+    {
+      "id": 14,
+      "name": "Coffee"
+    },
+    {
+      "id": 15,
+      "name": "Seasoning"
+    },
+    {
+      "id": 16,
+      "name": "Betting"
+    },
+    {
+      "id": 17,
+      "name": "Energy Drink"
+    },
+    {
+      "id": 18,
+      "name": "Bitters"
+    },
+    {
+      "id": 19,
+      "name": "Noodles"
+    },
+    {
+      "id": 20,
+      "name": "Vegetable Oil"
+    },
+    {
+      "id": 21,
+      "name": "Toothpaste"
+    },
+    {
+      "id": 22,
+      "name": "Tomato Paste"
+    },
+    {
+      "id": 23,
+      "name": "Pasta"
+    },
+    {
+      "id": 24,
+      "name": "Lubricant"
+    },
+    {
+      "id": 25,
+      "name": "Airline"
+    },
+    {
+      "id": 26,
+      "name": "Water"
+    },
+    {
+      "id": 27,
+      "name": "Detergent"
+    },
+    {
+      "id": 28,
+      "name": "Telecom"
+    },
+    {
+      "id": 29,
+      "name": "Supplement"
+    },
+    {
+      "id": 30,
+      "name": "Tea"
+    },
+    {
+      "id": 32,
+      "name": "Soya Oil"
+    }
+  ],
+  "links": [
+    {
+      "advertiserId": 7,
+      "categoryId": 2
+    },
+    {
+      "advertiserId": 7,
+      "categoryId": 4
+    },
+    {
+      "advertiserId": 8,
+      "categoryId": 1
+    },
+    {
+      "advertiserId": 9,
+      "categoryId": 16
+    },
+    {
+      "advertiserId": 10,
+      "categoryId": 8
+    },
+    {
+      "advertiserId": 11,
+      "categoryId": 6
+    },
+    {
+      "advertiserId": 11,
+      "categoryId": 13
+    },
+    {
+      "advertiserId": 11,
+      "categoryId": 11
+    },
+    {
+      "advertiserId": 12,
+      "categoryId": 7
+    },
+    {
+      "advertiserId": 12,
+      "categoryId": 8
+    },
+    {
+      "advertiserId": 12,
+      "categoryId": 9
+    },
+    {
+      "advertiserId": 12,
+      "categoryId": 19
+    },
+    {
+      "advertiserId": 12,
+      "categoryId": 23
+    },
+    {
+      "advertiserId": 12,
+      "categoryId": 12
+    },
+    {
+      "advertiserId": 12,
+      "categoryId": 20
+    },
+    {
+      "advertiserId": 13,
+      "categoryId": 18
+    },
+    {
+      "advertiserId": 13,
+      "categoryId": 17
+    },
+    {
+      "advertiserId": 13,
+      "categoryId": 3
+    },
+    {
+      "advertiserId": 14,
+      "categoryId": 5
+    },
+    {
+      "advertiserId": 14,
+      "categoryId": 6
+    },
+    {
+      "advertiserId": 14,
+      "categoryId": 26
+    },
+    {
+      "advertiserId": 15,
+      "categoryId": 10
+    },
+    {
+      "advertiserId": 16,
+      "categoryId": 2
+    },
+    {
+      "advertiserId": 16,
+      "categoryId": 18
+    },
+    {
+      "advertiserId": 16,
+      "categoryId": 5
+    },
+    {
+      "advertiserId": 16,
+      "categoryId": 4
+    },
+    {
+      "advertiserId": 16,
+      "categoryId": 3
+    },
+    {
+      "advertiserId": 17,
+      "categoryId": 3
+    },
+    {
+      "advertiserId": 18,
+      "categoryId": 16
+    },
+    {
+      "advertiserId": 19,
+      "categoryId": 29
+    },
+    {
+      "advertiserId": 20,
+      "categoryId": 10
+    },
+    {
+      "advertiserId": 21,
+      "categoryId": 16
+    },
+    {
+      "advertiserId": 22,
+      "categoryId": 3
+    },
+    {
+      "advertiserId": 23,
+      "categoryId": 8
+    },
+    {
+      "advertiserId": 23,
+      "categoryId": 14
+    },
+    {
+      "advertiserId": 23,
+      "categoryId": 9
+    },
+    {
+      "advertiserId": 23,
+      "categoryId": 13
+    },
+    {
+      "advertiserId": 23,
+      "categoryId": 15
+    },
+    {
+      "advertiserId": 23,
+      "categoryId": 30
+    },
+    {
+      "advertiserId": 24,
+      "categoryId": 5
+    },
+    {
+      "advertiserId": 24,
+      "categoryId": 17
+    },
+    {
+      "advertiserId": 24,
+      "categoryId": 6
+    },
+    {
+      "advertiserId": 25,
+      "categoryId": 15
+    },
+    {
+      "advertiserId": 26,
+      "categoryId": 12
+    },
+    {
+      "advertiserId": 26,
+      "categoryId": 15
+    },
+    {
+      "advertiserId": 26,
+      "categoryId": 29
+    },
+    {
+      "advertiserId": 26,
+      "categoryId": 22
+    },
+    {
+      "advertiserId": 26,
+      "categoryId": 20
+    },
+    {
+      "advertiserId": 27,
+      "categoryId": 10
+    },
+    {
+      "advertiserId": 28,
+      "categoryId": 3
+    }
+  ]
+}

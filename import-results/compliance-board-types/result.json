@@ -1,0 +1,505 @@
+{
+  "sourceDistinctSpellings": 44,
+  "uniqueSourceBoardTypes": 35,
+  "inserted": 35,
+  "reused": 0,
+  "blankReportsSkipped": 0,
+  "totalBoardTypes": 35,
+  "boardTypes": [
+    {
+      "id": 33,
+      "name": "48 Sheet"
+    },
+    {
+      "id": 15,
+      "name": "96 Sheet"
+    },
+    {
+      "id": 10,
+      "name": "BACKLIT"
+    },
+    {
+      "id": 29,
+      "name": "Bridge Panel"
+    },
+    {
+      "id": 17,
+      "name": "Bus Branding"
+    },
+    {
+      "id": 30,
+      "name": "BUS SHELTER"
+    },
+    {
+      "id": 2,
+      "name": "Dicut Lamp Poles"
+    },
+    {
+      "id": 16,
+      "name": "Dicut Lamppost"
+    },
+    {
+      "id": 14,
+      "name": "DOOH"
+    },
+    {
+      "id": 1,
+      "name": "Eye-Catcher"
+    },
+    {
+      "id": 34,
+      "name": "Gantry"
+    },
+    {
+      "id": 19,
+      "name": "Iconic Format"
+    },
+    {
+      "id": 7,
+      "name": "Iconic Large Format"
+    },
+    {
+      "id": 23,
+      "name": "In Mall LED"
+    },
+    {
+      "id": 5,
+      "name": "in-mall screens"
+    },
+    {
+      "id": 24,
+      "name": "Korope branding"
+    },
+    {
+      "id": 8,
+      "name": "Lamp Poles"
+    },
+    {
+      "id": 31,
+      "name": "Landscape"
+    },
+    {
+      "id": 25,
+      "name": "Large Format"
+    },
+    {
+      "id": 4,
+      "name": "LED"
+    },
+    {
+      "id": 28,
+      "name": "Market Arcade"
+    },
+    {
+      "id": 27,
+      "name": "Mega Board"
+    },
+    {
+      "id": 6,
+      "name": "Mega Site"
+    },
+    {
+      "id": 26,
+      "name": "Portrait"
+    },
+    {
+      "id": 32,
+      "name": "Powa Tower"
+    },
+    {
+      "id": 20,
+      "name": "Rooftop"
+    },
+    {
+      "id": 18,
+      "name": "SPECTACULAR SITE"
+    },
+    {
+      "id": 12,
+      "name": "Static light box"
+    },
+    {
+      "id": 13,
+      "name": "Transit Bus"
+    },
+    {
+      "id": 3,
+      "name": "Unipole"
+    },
+    {
+      "id": 9,
+      "name": "Wall Drape"
+    },
+    {
+      "id": 22,
+      "name": "Wall Drape Large"
+    },
+    {
+      "id": 21,
+      "name": "Wall Mount"
+    },
+    {
+      "id": 35,
+      "name": "Wall Panel"
+    },
+    {
+      "id": 11,
+      "name": "Wrap Around"
+    }
+  ],
+  "mappings": [
+    {
+      "name": "Eye-Catcher",
+      "variants": [
+        {
+          "name": "Eye-Catcher",
+          "reports": 171
+        },
+        {
+          "name": "Eye Catcher",
+          "reports": 17
+        },
+        {
+          "name": "Eye-catcher",
+          "reports": 13
+        }
+      ]
+    },
+    {
+      "name": "Dicut Lamp Poles",
+      "variants": [
+        {
+          "name": "Dicut Lamp Poles",
+          "reports": 6
+        }
+      ]
+    },
+    {
+      "name": "Unipole",
+      "variants": [
+        {
+          "name": "Unipole",
+          "reports": 308
+        },
+        {
+          "name": "unipole",
+          "reports": 2
+        }
+      ]
+    },
+    {
+      "name": "LED",
+      "variants": [
+        {
+          "name": "LED",
+          "reports": 452
+        }
+      ]
+    },
+    {
+      "name": "in-mall screens",
+      "variants": [
+        {
+          "name": "in-mall screens",
+          "reports": 10
+        }
+      ]
+    },
+    {
+      "name": "Mega Site",
+      "variants": [
+        {
+          "name": "Mega Site",
+          "reports": 24
+        },
+        {
+          "name": "Megasite",
+          "reports": 12
+        }
+      ]
+    },
+    {
+      "name": "Iconic Large Format",
+      "variants": [
+        {
+          "name": "Iconic Large Format",
+          "reports": 4
+        }
+      ]
+    },
+    {
+      "name": "Lamp Poles",
+      "variants": [
+        {
+          "name": "Lamp poles",
+          "reports": 53
+        },
+        {
+          "name": "Lamppoles",
+          "reports": 7
+        },
+        {
+          "name": "LAMP POLES",
+          "reports": 2
+        }
+      ]
+    },
+    {
+      "name": "Wall Drape",
+      "variants": [
+        {
+          "name": "Wall Drape",
+          "reports": 36
+        },
+        {
+          "name": "Walldrape",
+          "reports": 1
+        }
+      ]
+    },
+    {
+      "name": "BACKLIT",
+      "variants": [
+        {
+          "name": "BACKLIT",
+          "reports": 2
+        }
+      ]
+    },
+    {
+      "name": "Wrap Around",
+      "variants": [
+        {
+          "name": "Wrap Around",
+          "reports": 4
+        }
+      ]
+    },
+    {
+      "name": "Static light box",
+      "variants": [
+        {
+          "name": "Static light box",
+          "reports": 5
+        }
+      ]
+    },
+    {
+      "name": "Transit Bus",
+      "variants": [
+        {
+          "name": "Transit Bus",
+          "reports": 3
+        }
+      ]
+    },
+    {
+      "name": "DOOH",
+      "variants": [
+        {
+          "name": "DOOH",
+          "reports": 21
+        }
+      ]
+    },
+    {
+      "name": "96 Sheet",
+      "variants": [
+        {
+          "name": "96 Sheet",
+          "reports": 9
+        }
+      ]
+    },
+    {
+      "name": "Dicut Lamppost",
+      "variants": [
+        {
+          "name": "Dicut Lamppost",
+          "reports": 3
+        }
+      ]
+    },
+    {
+      "name": "Bus Branding",
+      "variants": [
+        {
+          "name": "Bus Branding",
+          "reports": 3
+        }
+      ]
+    },
+    {
+      "name": "SPECTACULAR SITE",
+      "variants": [
+        {
+          "name": "SPECTACULAR SITE",
+          "reports": 2
+        }
+      ]
+    },
+    {
+      "name": "Iconic Format",
+      "variants": [
+        {
+          "name": "Iconic Format",
+          "reports": 2
+        }
+      ]
+    },
+    {
+      "name": "Rooftop",
+      "variants": [
+        {
+          "name": "Rooftop",
+          "reports": 26
+        }
+      ]
+    },
+    {
+      "name": "Wall Mount",
+      "variants": [
+        {
+          "name": "Wall Mount",
+          "reports": 1
+        }
+      ]
+    },
+    {
+      "name": "Wall Drape Large",
+      "variants": [
+        {
+          "name": "Wall Drape Large",
+          "reports": 11
+        }
+      ]
+    },
+    {
+      "name": "In Mall LED",
+      "variants": [
+        {
+          "name": "In Mall LED",
+          "reports": 174
+        }
+      ]
+    },
+    {
+      "name": "Korope branding",
+      "variants": [
+        {
+          "name": "Korope branding",
+          "reports": 2
+        }
+      ]
+    },
+    {
+      "name": "Large Format",
+      "variants": [
+        {
+          "name": "Large format",
+          "reports": 44
+        },
+        {
+          "name": "Large Format",
+          "reports": 8
+        }
+      ]
+    },
+    {
+      "name": "Portrait",
+      "variants": [
+        {
+          "name": "Portrait",
+          "reports": 114
+        },
+        {
+          "name": "Portriat",
+          "reports": 2
+        }
+      ]
+    },
+    {
+      "name": "Mega Board",
+      "variants": [
+        {
+          "name": "Mega Board",
+          "reports": 2
+        }
+      ]
+    },
+    {
+      "name": "Market Arcade",
+      "variants": [
+        {
+          "name": "Market Arcade",
+          "reports": 24
+        }
+      ]
+    },
+    {
+      "name": "Bridge Panel",
+      "variants": [
+        {
+          "name": "Bridge Panel",
+          "reports": 40
+        }
+      ]
+    },
+    {
+      "name": "BUS SHELTER",
+      "variants": [
+        {
+          "name": "BUS SHELTER",
+          "reports": 12
+        }
+      ]
+    },
+    {
+      "name": "Landscape",
+      "variants": [
+        {
+          "name": "Landscape",
+          "reports": 8
+        }
+      ]
+    },
+    {
+      "name": "Powa Tower",
+      "variants": [
+        {
+          "name": "Powa Tower",
+          "reports": 3
+        }
+      ]
+    },
+    {
+      "name": "48 Sheet",
+      "variants": [
+        {
+          "name": "48 Sheet",
+          "reports": 55
+        }
+      ]
+    },
+    {
+      "name": "Gantry",
+      "variants": [
+        {
+          "name": "Gantry",
+          "reports": 130
+        }
+      ]
+    },
+    {
+      "name": "Wall Panel",
+      "variants": [
+        {
+          "name": "Wall Panel",
+          "reports": 5
+        }
+      ]
+    }
+  ],
+  "verified": true,
+  "completedAt": "2026-12-29T19:57:23.137Z"
+}
