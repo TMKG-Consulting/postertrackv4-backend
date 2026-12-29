@@ -152,6 +152,7 @@ exports.complianceUpload = async (req, res) => {
 
     if (req.files?.length > 0) {
       for (const file of req.files) {
+        let imageProcessingStage = "reading image metadata";
         try {
           const buffer = file.buffer;
           if (!buffer) {
@@ -168,12 +169,14 @@ exports.complianceUpload = async (req, res) => {
           capturedTimestamps.push({ timestamp, filename: file.originalname });
           geolocations.push({ latitude, longitude });
 
+          imageProcessingStage = "applying image watermark";
           const watermarkedBuffer = await applyWatermarks(
             buffer,
             captureDate,
             city
           );
 
+          imageProcessingStage = "uploading watermarked image to Google Cloud Storage";
           const uploadedUrl = await uploadGCS({
             buffer: watermarkedBuffer,
             filename: file.originalname,
@@ -181,6 +184,11 @@ exports.complianceUpload = async (req, res) => {
 
           imageUrls.push(uploadedUrl);
         } catch (error) {
+          console.error("Compliance image processing or upload failed:", {
+            filename: file.originalname,
+            stage: imageProcessingStage,
+            error,
+          });
           return res.status(500).json({
             error: "Error processing or uploading images.",
             details: error.message,

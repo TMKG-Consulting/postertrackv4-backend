@@ -606,13 +606,9 @@ const uploadToGCS = async (file) => {
     });
 
     blobStream.on("finish", () => {
-      blob
-        .makePublic()
-        .then(() => {
-          const publicUrl = `https://storage.googleapis.com/${bucket.name}/${blob.name}`;
-          resolve(publicUrl);
-        })
-        .catch((err) => reject(err));
+      // Uniform bucket-level access disables object ACL updates. Public access,
+      // when needed, must be granted through the bucket's IAM policy.
+      resolve(`https://storage.googleapis.com/${bucket.name}/${blob.name}`);
     });
 
     // Write the file buffer to GCS
