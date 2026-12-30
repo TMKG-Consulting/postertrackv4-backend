@@ -19,7 +19,7 @@ require("./lib/keepAlive")
 
 app.use(
   cors({
-    origin: ["http://localhost:3000", "http://localhost:5000", "https://mediatrak.hcdigitalhub.com"],
+    origin: ["http://localhost:3000", "http://localhost:5000", "https://mediatrak.hcdigitalhub.com", "https://www.itrakaudit.com"],
     allowedHeaders: ["Content-Type", "Authorization", "auth-token"],
     exposedHeaders: ["Content-Disposition"],
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
